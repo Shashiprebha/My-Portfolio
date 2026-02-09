@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+
+<html lang="en" class="scroll-smooth">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sehani Shashiprebha | Software Engineering Student</title>
+
+   
+
+    <meta name="description" content="A highly motivated software engineering student skilled in HTML, CSS, React, and JavaScript. Eager to expand knowledge in .NET development.">
+
+    <meta name="keywords" content="Sehani Shashiprebha, Software Engineer, React Developer, .NET, Java, Portfolio">
+
+    <meta name="author" content="Sehani Shashiprebha">
+
+   
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+   
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+
+
+    <style>
+
+        html { scroll-behavior: smooth; }
+
+        body {
+
+            font-family: 'Inter', sans-serif;
+
+            background-color: #030712;
+
+            color: #f9fafb;
+
+            background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+
+            background-size: 20px 20px;
+
+        }
+
+        .icon { width: 1.25rem; height: 1.25rem; }
+
+        .icon-lg { width: 2.5rem; height: 2.5rem; }
+
+        .fade-in-section {
+
+            opacity: 0;
+
+            transform: translateY(20px);
+
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+
+        }
+
+        .fade-in-section.is-visible { opacity: 1; transform: translateY(0); }
+
+        .section-bg-gradient {
+
+            background-image: radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.05), transparent 30%),
+
+                              radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.05), transparent 30%);
+
+        }
+
+        #back-to-top {
+
+            display: none;
+
+            position: fixed;
+
+            bottom: 20px;
+
+            right: 20px;
+
+            z-index: 99;
+
+            transition: all 0.3s;
+
+        }
+
+        #back-to-top.show { display: inline-flex; }
+
+        .typing-cursor {
+
+            display: inline-block;
+
+            width: 3px;
+
+            height: 1em;
+
+            background-color: #a78bfa;
+
+            margin-left: 4px;
+
+            vertical-align: middle;
+
+            animation: blink 0.7s infinite;
+
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+       
+
+        .profile-img-container {
+
+            position: relative;
+
+            width: 280px;
+
+            height: 280px;
+
+        }
+
+        .profile-img-container::before {
+
+            content: '';
+
+            position: absolute;
+
+            inset: -8px;
+
+            border-radius: 50%;
+
+            background: linear-gradient(45deg, #4f46e5, #8b5cf6);
+
+            opacity: 0.3;
+
+            filter: blur(8px);
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="root"></div>
+
+
+
+    <script type="text/babel">
+
+        const { useState, useEffect, Fragment } = React;
+
+
+
+        // --- Data ---
+
+        const navLinks = [
+
+            { name: "Home", href: "#home" },
+
+            { name: "About", href: "#about" },
+
+            { name: "Skills", href: "#skills" },
+
+            { name: "Projects", href: "#projects" },
+
+            { name: "Education", href: "#education" },
+
+            { name: "Contact", href: "#contact" },
+
+        ];
+
+
+
+        const socialLinks = [
+
+            { name: "LinkedIn", href: "https://www.linkedin.com/in/sehani-shashiprebha-herath-97127531a", icon: "linkedin" },
+
+            { name: "GitHub", href: "https://github.com/Shashiprebha", icon: "github" },
+
+            { name: "Email", href: "mailto:jayanthaherathherath@gmail.com", icon: "mail" },
+
+        ];
+
+
+
+        const softSkills = ["Team Working", "Analytical Thinking", "Problem Solving", "Clear Communication", "Work Under Pressure", "Leadership Qualities"];
+
+
+
+        const skillsData = [
+
+            { title: "Web Development", icon: "layout-grid", skills: ["HTML5", "CSS3", "JavaScript", "React"] },
+
+            { title: "Programming Languages", icon: "code-2", skills: ["Java", "C#"] },
+
+            { title: "Database Systems", icon: "database", skills: ["MySQL", "MSSQL Server"] },
+
+            { title: "Tools & Platforms", icon: "terminal-square", skills: ["Visual Studio", "VS Code", "Intellij", "Postman", "Android Studio"] },
+
+        ];
+
+
+
+        const projectsData = [
+
+            {
+
+                title: "Todo Application",
+
+                description: "Developed a full-stack application utilizing a .NET Core Web API for the backend and SQL Server. Designed a responsive React.js frontend using Axios.",
+
+                tags: [".NET Core", "React.js", "SQL Server", "Axios"]
+
+            },
+
+            {
+
+                title: "Smart GPS Bus Tracking System",
+
+                description: "Developed a GPS-based bus tracking system to provide real-time location updates, improve user convenience and scheduling efficiency.",
+
+                tags: ["IoT", "Blynk", "Embedded C"]
+
+            },
+
+            {
+
+                title: "Smart Shopping Trolley",
+
+                description: "Designed and developed a Smart Shopping Trolley that autonomously follows the customer using sensors and live camera integration.",
+
+                tags: ["Robotics", "Sensors", "Arduino"]
+
+            },
+
+            {
+
+                title: "SL Tourism Guide Web",
+
+                description: "Created a dynamic Sri Lanka Tourism Guide webpage highlighting landmarks and cultural heritage with interactive components.",
+
+                tags: ["HTML", "CSS", "JavaScript"]
+
+            }
+
+        ];
+
+
+
+        const educationData = [
+
+            { date: "2026", title: "B.Sc (Hons) Computer Science (Reading)", institution: "SLIIT CITY UNI / University of Bedfordshire" },
+
+            { date: "2023 - 2024", title: "Higher National Diploma in Software Engineering", institution: "NIBM / Coventry University" },
+
+            { date: "2022 - 2023", title: "Diploma in Software Engineering", institution: "NIBM / Coventry University" }
+
+        ];
+
+
+
+        // --- Components ---
+
+        const Header = () => {
+
+            const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+           
+
+            useEffect(() => {
+
+                if (window.lucide) window.lucide.createIcons();
+
+            }, [isMobileMenuOpen]);
+
+
+
+            return (
+
+                <header className="sticky top-0 z-50 w-full backdrop-blur-md bg-gray-900/70 border-b border-gray-700/50">
+
+                    <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                        <div className="flex justify-between items-center h-16">
+
+                            <a href="#home" className="text-2xl font-bold text-white">Sehani</a>
+
+                            <div className="hidden md:flex space-x-8">
+
+                                {navLinks.map(link => (
+
+                                    <a key={link.name} href={link.href} className="text-gray-300 hover:text-indigo-400 text-sm font-medium transition-colors">{link.name}</a>
+
+                                ))}
+
+                            </div>
+
+                            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="md:hidden text-gray-400 p-2">
+
+                                <i data-lucide={isMobileMenuOpen ? "x" : "menu"} className="icon"></i>
+
+                            </button>
+
+                        </div>
+
+                    </nav>
+
+                    {isMobileMenuOpen && (
+
+                        <div className="md:hidden bg-gray-900 px-4 pb-4 space-y-1 border-b border-gray-800">
+
+                            {navLinks.map(link => (
+
+                                <a key={link.name} href={link.href} onClick={() => setIsMobileMenuOpen(false)} className="block text-gray-300 py-3 border-b border-gray-800 last:border-none">{link.name}</a>
+
+                            ))}
+
+                        </div>
+
+                    )}
+
+                </header>
+
+            );
+
+        };
+
+
+
+        const Hero = () => {
+
+            useEffect(() => {
+
+                const element = document.getElementById('typing-text');
+
+                const words = ["Software Engineering Student", "React Developer", ".NET Enthusiast"];
+
+                let i = 0, j = 0, isDeleting = false;
+
+                let timer;
+
+
+
+                function type() {
+
+                    if (!element) return;
+
+                    const current = words[i];
+
+                    element.textContent = isDeleting ? current.substring(0, j--) : current.substring(0, j++);
+
+                   
+
+                    let speed = isDeleting ? 100 : 200;
+
+                   
+
+                    if (!isDeleting && j > current.length) {
+
+                        isDeleting = true;
+
+                        speed = 2000;
+
+                    } else if (isDeleting && j === 0) {
+
+                        isDeleting = false;
+
+                        i = (i + 1) % words.length;
+
+                        speed = 500;
+
+                    }
+
+                   
+
+                    timer = setTimeout(type, speed);
+
+                }
+
+                type();
+
+                return () => clearTimeout(timer);
+
+            }, []);
+
+
+
+            return (
+
+                <section id="home" className="max-w-7xl mx-auto px-4 py-24 flex flex-col md:flex-row items-center section-bg-gradient">
+
+                    <div className="md:w-3/5 text-center md:text-left order-2 md:order-1">
+
+                        <h1 className="text-5xl font-extrabold text-white leading-tight">Hi, I'm <span className="text-indigo-400">Sehani Shashiprebha</span></h1>
+
+                        <h2 className="text-2xl mt-4 text-gray-300 h-8 flex items-center justify-center md:justify-start">
+
+                            <span id="typing-text"></span><span className="typing-cursor"></span>
+
+                        </h2>
+
+                        <p className="mt-6 text-gray-400 max-w-xl text-lg">Eager to expand my knowledge in .NET while refining technical skills to build innovative, user-centric solutions.</p>
+
+                        <div className="mt-8 flex gap-4 justify-center md:justify-start">
+
+                            <a href="#projects" className="bg-indigo-600 px-8 py-3 rounded-lg hover:bg-indigo-700 transition font-semibold">View Projects</a>
+
+                            <a href="#contact" className="bg-gray-700 px-8 py-3 rounded-lg hover:bg-gray-600 transition font-semibold">Contact Me</a>
+
+                        </div>
+
+                    </div>
+
+                    <div className="md:w-2/5 mb-12 md:mb-0 flex justify-center order-1 md:order-2">
+
+                        <div className="profile-img-container">
+
+                            <img
+
+                                src="Sehani.jpeg"
+
+                                alt="Sehani Shashiprebha"
+
+                                className="relative rounded-full w-full h-full object-cover border-4 border-gray-800 shadow-2xl bg-gray-800"
+
+                                onError={(e) => {
+
+                                    e.target.src = "https://api.dicebear.com/7.x/avataaars/svg?seed=Sehani";
+
+                                }}
+
+                            />
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            );
+
+        };
+
+
+
+        const About = () => (
+
+            <section id="about" className="py-24 bg-gray-950 fade-in-section">
+
+                <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12">
+
+                    <div>
+
+                        <h2 className="text-3xl font-bold mb-6 flex items-center gap-2">
+
+                           <i data-lucide="user" className="text-indigo-400"></i> About Me
+
+                        </h2>
+
+                        <p className="text-gray-400 leading-relaxed text-lg">
+
+                            I am a natural leader with strong interpersonal abilities, capable of working collaboratively with diverse teams to achieve project goals effectively. Currently pursuing my degree in Computer Science, I focus on building modern web applications that provide seamless user experiences.
+
+                        </p>
+
+                        <div className="mt-6 flex gap-6">
+
+                            <div className="flex flex-col">
+
+                                <span className="text-gray-500 text-xs uppercase tracking-widest font-bold">Languages</span>
+
+                                <span className="text-indigo-400 font-medium">English, Sinhala</span>
+
+                            </div>
+
+                            <div className="flex flex-col">
+
+                                <span className="text-gray-500 text-xs uppercase tracking-widest font-bold">Location</span>
+
+                                <span className="text-indigo-400 font-medium">Colombo, Sri Lanka</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <h3 className="text-xl font-bold mb-6">Soft Skills</h3>
+
+                        <div className="flex flex-wrap gap-3">
+
+                            {softSkills.map(s => (
+
+                                <span key={s} className="bg-gray-800 border border-gray-700 px-4 py-2 rounded-lg text-sm hover:border-indigo-500 transition-colors">
+
+                                    {s}
+
+                                </span>
+
+                            ))}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        );
+
+
+
+        const Skills = () => (
+
+            <section id="skills" className="py-24 section-bg-gradient fade-in-section">
+
+                <div className="max-w-7xl mx-auto px-4">
+
+                    <h2 className="text-3xl font-bold text-center mb-12">My Tech Stack</h2>
+
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                        {skillsData.map(c => (
+
+                            <div key={c.title} className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl border border-gray-700/50 hover:border-indigo-500/50 transition-all group">
+
+                                <i data-lucide={c.icon} className="icon-lg text-indigo-400 mb-4 group-hover:scale-110 transition-transform"></i>
+
+                                <h3 className="font-bold mb-4 text-white text-lg">{c.title}</h3>
+
+                                <ul className="text-gray-400 space-y-2">
+
+                                    {c.skills.map(s => (
+
+                                        <li key={s} className="flex items-center gap-2">
+
+                                            <div className="w-1.5 h-1.5 rounded-full bg-indigo-500"></div>
+
+                                            {s}
+
+                                        </li>
+
+                                    ))}
+
+                                </ul>
+
+                            </div>
+
+                        ))}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        );
+
+
+
+        const Projects = () => (
+
+            <section id="projects" className="py-24 bg-gray-950 fade-in-section">
+
+                <div className="max-w-7xl mx-auto px-4">
+
+                    <h2 className="text-3xl font-bold text-center mb-12">Featured Projects</h2>
+
+                    <div className="grid md:grid-cols-2 gap-8">
+
+                        {projectsData.map(p => (
+
+                            <div key={p.title} className="bg-gray-800/50 rounded-xl overflow-hidden hover:-translate-y-2 transition duration-300 border border-gray-700 group">
+
+                                <div className="p-8">
+
+                                    <div className="flex justify-between items-start mb-4">
+
+                                        <h3 className="text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors">{p.title}</h3>
+
+                                        <i  className="w-5 h-5 text-gray-500"></i>
+
+                                    </div>
+
+                                    <p className="text-gray-400 mb-8 leading-relaxed">{p.description}</p>
+
+                                    <div className="flex flex-wrap gap-2">
+
+                                        {p.tags.map(t => (
+
+                                            <span key={t} className="bg-indigo-900/30 text-indigo-300 text-xs font-semibold px-3 py-1 rounded-full border border-indigo-800/50">
+
+                                                {t}
+
+                                            </span>
+
+                                        ))}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        ))}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        );
+
+
+
+        const Education = () => (
+
+            <section id="education" className="py-24 fade-in-section">
+
+                <div className="max-w-3xl mx-auto px-4">
+
+                    <h2 className="text-3xl font-bold text-center mb-12">Education Journey</h2>
+
+                    <div className="border-l-2 border-gray-800 ml-4 space-y-12">
+
+                        {educationData.map((e, idx) => (
+
+                            <div key={idx} className="relative ml-8">
+
+                                <span className="absolute -left-12 top-0 bg-indigo-600 w-8 h-8 rounded-full flex items-center justify-center border-4 border-gray-900 shadow-lg">
+
+                                    <i data-lucide="graduation-cap" className="w-4 h-4 text-white"></i>
+
+                                </span>
+
+                                <time className="text-indigo-400 text-sm font-bold tracking-wider">{e.date}</time>
+
+                                <h3 className="text-xl font-bold text-white mt-1">{e.title}</h3>
+
+                                <p className="text-gray-400 mt-1">{e.institution}</p>
+
+                            </div>
+
+                        ))}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        );
+
+
+
+        const Contact = () => (
+
+            <section id="contact" className="py-24 bg-gray-950 fade-in-section">
+
+                <div className="max-w-4xl mx-auto px-4">
+
+                    <h2 className="text-3xl font-bold text-center mb-4">Get In Touch</h2>
+
+                    <p className="text-center text-gray-400 mb-12 text-lg">Interested in working together? Drop me a message!</p>
+
+                   
+
+                    <div className="grid md:grid-cols-3 gap-8 text-center mb-16">
+
+                        <a href="mailto:jayanthaherathherath@gmail.com" className="p-6 bg-gray-900 rounded-xl hover:bg-gray-800 transition-all border border-gray-800 hover:border-indigo-500 group">
+
+                            <i data-lucide="mail" className="icon-lg mx-auto mb-3 text-indigo-400 group-hover:scale-110 transition-transform"></i>
+
+                            <span className="text-sm font-bold block text-white">Email</span>
+
+                            <span className="text-xs text-gray-500 break-all">jayanthaherathherath@gmail.com</span>
+
+                        </a>
+
+                        <a href="tel:+94719121536" className="p-6 bg-gray-900 rounded-xl hover:bg-gray-800 transition-all border border-gray-800 hover:border-indigo-500 group">
+
+                            <i data-lucide="phone" className="icon-lg mx-auto mb-3 text-indigo-400 group-hover:scale-110 transition-transform"></i>
+
+                            <span className="text-sm font-bold block text-white">Call</span>
+
+                            <span className="text-xs text-gray-500">+94 71 9121536</span>
+
+                        </a>
+
+                        <div className="p-6 bg-gray-900 rounded-xl border border-gray-800 group">
+
+                            <i data-lucide="map-pin" className="icon-lg mx-auto mb-3 text-indigo-400 group-hover:scale-110 transition-transform"></i>
+
+                            <span className="text-sm font-bold block text-white">Location</span>
+
+                            <span className="text-xs text-gray-500">Colombo, LK</span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <form action="https://formspree.io/f/mykdgaed" method="POST" className="space-y-6 bg-gray-900 p-8 rounded-2xl border border-gray-800 shadow-xl">
+
+                        <div className="grid md:grid-cols-2 gap-6">
+
+                            <div className="space-y-2">
+
+                                <label className="text-sm font-semibold text-gray-400">Full Name</label>
+
+                                <input type="text" name="name" placeholder="Name" required className="w-full bg-gray-800 border-2 border-gray-700 p-4 rounded-xl focus:ring-2 focus:ring-indigo-500 border-transparent outline-none transition-all text-white" />
+
+                            </div>
+
+                            <div className="space-y-2">
+
+                                <label className="text-sm font-semibold text-gray-400">Email Address</label>
+
+                                <input type="email" name="email" placeholder="Email" required className="w-full bg-gray-800 border-2 border-gray-700 p-4 rounded-xl focus:ring-2 focus:ring-indigo-500 border-transparent outline-none transition-all text-white" />
+
+                            </div>
+
+                        </div>
+
+                        <div className="space-y-2">
+
+                            <label className="text-sm font-semibold text-gray-400">Message</label>
+
+                            <textarea name="message" rows="5" placeholder="Your message here..." required className="w-full bg-gray-800 border-2 border-gray-700 p-4 rounded-xl focus:ring-2 focus:ring-indigo-500 border-transparent outline-none transition-all text-white"></textarea>
+
+                        </div>
+
+                        <button type="submit" className="w-full bg-indigo-600 py-4 rounded-xl font-bold hover:bg-indigo-700 transition-all transform active:scale-95 flex items-center justify-center gap-2">
+
+                            Send Message <i data-lucide="send" className="w-4 h-4"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        );
+
+
+
+        const BackToTopButton = () => {
+
+            const [isVisible, setIsVisible] = useState(false);
+
+            useEffect(() => {
+
+                const check = () => setIsVisible(window.scrollY > 300);
+
+                window.addEventListener('scroll', check);
+
+                return () => window.removeEventListener('scroll', check);
+
+            }, []);
+
+            return (
+
+                <a href="#home" id="back-to-top" className={`bg-indigo-600 p-3 rounded-full text-white shadow-2xl hover:bg-indigo-500 transition-all ${isVisible ? 'show' : ''}`}>
+
+                    <i data-lucide="arrow-up" className="w-6 h-6"></i>
+
+                </a>
+
+            );
+
+        };
+
+
+
+        const Footer = () => (
+
+            <footer className="py-12 border-t border-gray-800 text-center text-gray-500">
+
+                <div className="flex justify-center space-x-6 mb-6">
+
+                    {socialLinks.map(s => (
+
+                        <a key={s.name} href={s.href} target="_blank" className="text-gray-400 hover:text-indigo-400 transition-colors scale-125">
+
+                            <i data-lucide={s.icon} className="icon"></i>
+
+                        </a>
+
+                    ))}
+
+                </div>
+
+                <p className="text-sm">&copy; {new Date().getFullYear()} Sehani Shashiprebha. All rights reserved.</p>
+
+            </footer>
+
+        );
+
+
+
+        const App = () => {
+
+            useEffect(() => {
+
+                if (window.lucide) window.lucide.createIcons();
+
+                const observer = new IntersectionObserver((entries) => {
+
+                    entries.forEach(entry => entry.isIntersecting && entry.target.classList.add('is-visible'));
+
+                }, { threshold: 0.1 });
+
+                document.querySelectorAll('.fade-in-section').forEach(s => observer.observe(s));
+
+                return () => observer.disconnect();
+
+            }, []);
+
+
+
+            return (
+
+                <Fragment>
+
+                    <Header />
+
+                    <main>
+
+                        <Hero />
+
+                        <About />
+
+                        <Skills />
+
+                        <Projects />
+
+                        <Education />
+
+                        <Contact />
+
+                    </main>
+
+                    <Footer />
+
+                    <BackToTopButton />
+
+                </Fragment>
+
+            );
+
+        };
+
+
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+
+        root.render(<App />);
+
+    </script>
+
+</body>
+
+</html> 
